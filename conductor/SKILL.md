@@ -121,7 +121,7 @@ Goal: <one sentence>.
 Context: <facts the manager already found; point at paths, never paste file contents>.
 Files: <exact paths and line ranges>. Touch nothing else.
 Do: <numbered steps>.
-Don't: <scope fences: no new deps, no refactors outside the task, no commits>.
+Don't: <scope fences: no new deps, no refactors outside the task, no commits>. No retrying the same failure more than twice; report it instead.
 Done when: <a command that must pass, or an observable result>.
 Report: changed files, the check you ran with its output line and a timestamp, anything unsure. Under 150 words.
 ```
@@ -134,10 +134,19 @@ Report: changed files, the check you ran with its output line and a timestamp, a
 - **At most 2 fix rounds per task.** Send corrections to the same agent (SendMessage) with the exact failing line. After the second failure, either do it yourself or revert only that task's files, mark it `[blocked: reason]` and move on.
 - Passes: commit right away, one logical change per commit.
 
+**Loop guard** (manager and workers alike)
+- A loop is the same failure (same error line, same failing test) coming back, or edits churning through the same file while the check keeps failing.
+- Same failure twice in a row: stop. Don't retry the same command with small tweaks. Re-read the error, state in one line why the last approach failed, and switch approach (different root-cause guess, read more code, smaller step).
+- Same failure a third time, or the task has run about 2.5× its usual length while churning: stop the task and report the failure line, what was tried, and the next idea. Redirect once at most; after that the user or the manager decides.
+- A task still making progress (new errors, fewer failures) is not a loop; leave it alone.
+- The brief template carries this rule in its Don't line; keep it there.
+
 **Token discipline**
 - Orient in 6 tool calls or fewer with targeted reads (`grep -n`, `sed -n`, `head`). Don't re-read what is in context.
 - Summarize outputs to the deciding line. Images cost ~1.5k tokens each; send at most 8 per review.
 - Ask the user only when the decision is theirs.
+- **Count cost as billed.** Most tokens in a session are cached re-reads of the prefix (system prompt, tools, early context). Keep that prefix stable: don't edit CLAUDE.md, skills, settings or MCP config mid-session, and don't add or remove tools mid-session; a change re-writes the whole cache. Make such changes between sessions, or after an idle hour when the cache has expired anyway.
+- **Tools cost every request.** Every loaded tool definition is sent with every call. Load deferred tools only when about to use them. A worker gets the narrowest agent type that fits (`Explore` for read-only). An MCP server or tool unused across ~5 sessions in a repo: propose to the user leaving it out via `permissions.deny` in `.claude/settings.local.json` (reversible; never touch deny rules the user wrote).
 
 ---
 
@@ -155,9 +164,16 @@ Memory lives in files, not in the conversation. A fresh context reading small fi
 | `progress.md` | one line per round | 1 line each |
 | `decisions.md` | append-only `date · decision · why` | none |
 | `lessons.md` | a rule only when a mistake cost more than one fix round and could recur | 30 lines |
+| `facts.md` | repo facts sessions keep rediscovering (see Repo facts) | 20 lines |
+
+**Repo facts** (stop re-learning the repo)
+- A fact is a concrete, checkable thing about this repo: the command spelling that works (`python -m pytest` not `pytest`, `npx tsc`), a build step that must run first, an env var a command needs, where generated files live, which test is flaky.
+- Sources: a failure that repeats across sessions, or a review of recent sessions every ~3 sessions.
+- Write a fact as `- fact · seen N · last YYYY-MM-DD`. It is trusted (used without re-checking) once 2–3 sessions have confirmed it. A fact a later session contradicts is deleted, not argued with.
+- Read `facts.md` at orient and paste the relevant lines into worker briefs under Context. If the project guide (`CLAUDE.md`/`PROJECT.md`) has a commands section, put stable facts there instead.
 
 **Cycle**
-1. Orient: read `goal.md`, `handoff.md`, the current milestone in `backlog.md`, and `lessons.md`.
+1. Orient: read `goal.md`, `handoff.md`, the current milestone in `backlog.md`, `lessons.md` and `facts.md`.
 2. Do one round: 1–3 tasks through the Crew loop.
 3. Verify, tick the backlog, append progress, overwrite the handoff.
 4. Stop after about 3 rounds or when context grows heavy. A fresh session continues from the files.
@@ -185,3 +201,5 @@ Memory lives in files, not in the conversation. A fresh context reading small fi
 At session start, read the project's own guide if present (`CLAUDE.md`, `PROJECT.md`, `README.md`). Its rules win over this skill where they conflict.
 
 Optional extras, only if listed as available: `code-review` before merging, `security-review` for auth, payments or input handling, `simplify` after a feature lands, and UI skills such as `impeccable` or `ui-ux-pro-max` for big UI work. Never stall because one is missing.
+
+Automated version of the Loop guard, Repo facts and tool pruning: the `tokeneconomizer` plugin (github.com/microsoft/TokenEconomizer, Claude Code 2.1.300–2.1.310). If installed, check `/tokeneconomizer:status` and don't duplicate its work by hand; if not, the rules above are the manual version.
