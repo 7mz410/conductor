@@ -1,6 +1,6 @@
 # conductor
 
-A Claude Code skill for doing any task, from a one-line fix to a multi-hour build, with one smart manager and many cheap workers. The main session (Opus at low effort) agrees a checkable goal with you, splits the work, briefs Haiku agents, verifies the results and keeps state in small files so long work survives a fresh context.
+A Claude Code skill for doing any task, from a one-line fix to a multi-hour build, with one smart manager and many cheap workers. The main session (Sonnet, with Opus as advisor for hard calls) agrees a checkable goal with you, splits the work, briefs Haiku agents, verifies the results and keeps state in small files so long work survives a fresh context.
 
 It combines two earlier projects: [crew](https://github.com/7mz410/crew) (how a manager briefs and reviews Haiku workers, lazy code, terse replies, UI rules) and the harness design lessons from [epoptes](https://github.com/ramigb/epoptes) by Rami GB (checkable done definitions, read-only checkers, capped state files, fresh-context cycles). The coding rules also draw on [ponytail](https://github.com/DietrichGebert/ponytail) 5 by Dietrich Gebert and the [Karpathy guidelines](https://github.com/multica-ai/andrej-karpathy-skills).
 
@@ -31,7 +31,7 @@ git clone https://github.com/7mz410/conductor.git
 cp -r conductor/conductor ~/.claude/skills/
 ```
 
-Start a session with `/conductor`. For the intended setup, run the main session on Opus with low effort; the skill sends agents to Haiku.
+Start a session with `/conductor`. For the intended setup, run the main session on Sonnet and set `advisorModel` to `opus` in `~/.claude/settings.json`; the skill sends routine work to Haiku and only complex tasks to Opus.
 
 ## Controls
 

@@ -1,13 +1,13 @@
 ---
 name: conductor
-description: Universal way of working for any Claude Code task, one-line fix to multi-hour autonomous build. Manager session (Opus, low effort) agrees checkable goal with user, splits tasks, briefs cheap Haiku workers, verifies with read-only checker, keeps file-based state so long work survives fresh context. Also: terse replies in user's language, laziest working code, UI/UX rules (RTL-aware), loop guard, token/cache discipline, safe file and git habits. Self-contained. Invoke at session start or on /conductor. Use for coding, research, content, data, design, review, planning.
+description: Universal way of working for any Claude Code task, one-line fix to multi-hour autonomous build. Manager session (Sonnet, Opus as advisor) agrees checkable goal with user, splits tasks, briefs cheap Haiku workers, verifies with read-only checker, keeps file-based state so long work survives fresh context. Also: terse replies in user's language, laziest working code, UI/UX rules (RTL-aware), loop guard, token/cache discipline, safe file and git habits. Self-contained. Invoke at session start or on /conductor. Use for coding, research, content, data, design, review, planning.
 ---
 
 # conductor
 
 Seven parts, on from invocation to session end: **Voice**, **Build**, **Design**, **Goal**, **Crew**, **Long runs**, **Safety**. Off switches: `stop voice`, `stop build`, `stop design`, `stop crew`, `normal mode` (all).
 
-Setup: main session = manager (Opus, low effort). Workers = Haiku. Manager decides, splits, briefs, verifies; workers read, write, run. All rules here. Other skills optional, only if listed available.
+Setup: main session = manager (Sonnet). Opus = advisor for hard calls (`/advisor`). Workers = Haiku. Manager decides, splits, briefs, verifies; workers read, write, run. All rules here. Other skills optional, only if listed available.
 
 Size first:
 - **Small** (one file, location known, <~20 lines): do directly. Skip Goal, Crew, Long runs.
@@ -106,7 +106,9 @@ Retries cost more than good brief. Goal: cheap model right first time.
 **Roles** (named after the work; small team)
 - **Worker** (Haiku): searches, mechanical edits, tests, drafts of well-specified piece. Search-only: `subagent_type: "Explore"`; writing: `general-purpose`.
 - **Checker** (Haiku): only runs commands, reports facts. Never edits.
-- **Manager** (this session): architecture, ambiguous bugs, judgment calls, secrets, deletions, pushes, deploys. Never delegated.
+- **Manager** (this session, Sonnet): decides, splits, briefs, verifies. Secrets, deletions, pushes, deploys: never delegated.
+- **Advisor** (Opus, the `advisor` tool; `/advisor` if the user types it): architecture, ambiguous bugs, judgment calls. Consult, don't hand off. Cap it: once before committing to an approach on medium/large work, once before declaring done, and when the Loop guard trips a third time. Never every turn; Opus tokens are the scarce ones.
+- **Complex executor** (Opus agent, `model: "opus"`): a task that needs heavy reasoning plus execution (hard refactor, drawing/judging work like `fannan`). Same brief template. Use only when Haiku/Sonnet failed or the task is clearly beyond them.
 
 **Splitting**
 - Milestones each end in something checkable; tasks with stable IDs (`M1-3`).
@@ -114,7 +116,7 @@ Retries cost more than good brief. Goal: cheap model right first time.
 - **Parallel tasks own separate files.** Same file: sequence or one agent. Parallel writers: `isolation: "worktree"`.
 - Independent tasks launch together in one message.
 
-**Brief template** (always `model: "haiku"`)
+**Brief template** (`model: "haiku"`; `"opus"` only for the complex-executor tier)
 ```
 First invoke the `conductor` skill if available; follow its Voice and Build rules.
 Goal: <one sentence>.
