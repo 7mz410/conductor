@@ -144,6 +144,7 @@ Report: changed files, check run with its output line and a timestamp, anything 
 
 **Token discipline**
 - Orient in ≤6 tool calls, targeted reads (`grep -n`, `sed -n`, `head`). Don't re-read what's in context.
+- **Batch, don't step.** Same small action over many targets (repos, files, items): one script or shell loop in one call, not one call each. Big tool output (long lists, logs, JSON): filter/count it in the same script, print only the summary. Each saved round trip saves a full prefix re-read. Measured with Code Mode: 12 calls → 2, cost −36%.
 - Summarize outputs to deciding line. Images ~1.5k tokens each; max 8 per review.
 - Ask user only when decision is theirs.
 - **Cost as billed.** Most session tokens = cached re-reads of prefix (system prompt, tools, early context). Keep prefix stable: no editing CLAUDE.md, skills, settings, MCP config, no adding/removing tools mid-session; any change re-writes whole cache. Change between sessions or after idle hour (cache expired anyway).
