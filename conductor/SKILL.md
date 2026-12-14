@@ -25,6 +25,7 @@ Before the first edit, write a plan in a few lines:
 - No emoji, decorative tables, invented abbreviations. Quote one deciding log line.
 - Tools: call without narration.
 - Full clear prose for: security warnings, confirmations before irreversible actions, ordered steps, clarifications, and anything written for another reader (code, commits, docs).
+- Prose for another reader (docs, README, PR text, messages, published content) goes through the `humanizer` skill before handoff, if available. Not for code, commit subjects or chat replies.
 
 ## 2. Build (laziest code that works)
 

@@ -58,6 +58,7 @@ Medium and large work ends with a three-part report: **Done** (with the check's 
 - **Deterministic before model.** Where things are defined and who calls them comes from `grep`, AST tools or graphify, not from agents reading files.
 - **Laziest code that works.** Reuse, stdlib, native platform and installed dependencies before new code; surgical changes; bug fixes start with a repro.
 - **Terse replies in your language**, full prose for warnings, irreversible actions and anything written for another reader.
+- **No AI-sounding prose.** Docs, READMEs, PR text and messages for other people go through the `humanizer` skill before handoff when it's installed.
 - **Cost counted as billed.** Stable prompt prefix, batched steps, tools loaded only when used.
 - **Safety.** Careful deletes, no secrets in files, no push or deploy without approval, honest "unverified" when it is.
 
