@@ -40,7 +40,7 @@ Medium and large work ends with a three-part report: **Done** (with the check's 
 
 ## Token-light by design
 
-`SKILL.md` holds only the core rules (about 1k tokens, down from about 3.8k). The rest loads only when the task needs it:
+`SKILL.md` holds only the core rules (about 1.5k tokens, down from about 3.8k). The rest loads only when the task needs it:
 
 - `crew.md`: goal sign-off, team rules, worker and foreman briefs, verification. Read when the plan says agents.
 - `design.md`: UI rules (tokens, RTL, accessibility, states). Read for UI work.
@@ -52,12 +52,14 @@ Medium and large work ends with a three-part report: **Done** (with the check's 
 - **Done is a command.** Medium and large work agrees checkable done checks, non-goals and approvals with you on one screen before spending tokens.
 - **Briefs Haiku can't misread**, with scope fences, a "done when" check and a capped report.
 - **Failure has a ceiling.** At most two fix rounds per task, then the lead does it or marks it blocked.
+- **"Found nothing" gets checked.** When an agent reports no match, no issues or unchanged, the lead runs one targeted check before believing it.
+- **Reviews with a checklist.** Bugs, security, behaviour under real load, missing tests, speed and code that shouldn't exist, each finding backed by a concrete failing case.
 - **Loop guard.** The same failure twice means switch approach; a third time means stop and report.
 - **Read vs inferred.** Every claim in a report is tagged as read from source (with `path:line`) or inferred; the lead spot-checks read claims and verifies inferred ones. Idea borrowed from [graphify](https://github.com/Graphify-Labs/graphify)'s EXTRACTED / INFERRED edges.
 - **One file to start from.** `.conductor/index.md` (60 lines max) says what the project is, where things live and where the work stands. Each session reads it instead of scanning the tree, and it is updated at the end of every task that changed files. If graphify's graph exists, it's queried too.
 - **Deterministic before model.** Where things are defined and who calls them comes from `grep`, AST tools or graphify, not from agents reading files.
 - **Laziest code that works.** Reuse, stdlib, native platform and installed dependencies before new code; surgical changes; bug fixes start with a repro.
-- **Terse replies in your language**, full prose for warnings, irreversible actions and anything written for another reader.
+- **Answer first, terse, in your language**, at three levels (lite, full, ultra), full prose for warnings, irreversible actions and anything written for another reader.
 - **No AI-sounding prose.** Docs, READMEs, PR text and messages for other people go through the `humanizer` skill before handoff when it's installed.
 - **Cost counted as billed.** Stable prompt prefix, batched steps, tools loaded only when used.
 - **Safety.** Careful deletes, no secrets in files, no push or deploy without approval, honest "unverified" when it is.
