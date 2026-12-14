@@ -85,6 +85,8 @@ Created and maintained by [Hamza Abu Ayyash](https://github.com/7mz410). Ideas a
 - Harness design ideas from [epoptes](https://github.com/ramigb/epoptes) by Rami GB (MIT).
 - Loop guard, repo facts and cost rules adapted from [TokenEconomizer](https://github.com/microsoft/TokenEconomizer) by Microsoft Research and UC Berkeley (Apache 2.0).
 - Read/inferred claim tags and the saved repo map borrowed from [graphify](https://github.com/Graphify-Labs/graphify) by Graphify Labs (Apache 2.0); when its graph exists, the skill queries it.
+- Terse voice rules (and the `normal mode` switch) adapted from [caveman](https://github.com/JuliusBrussee/caveman) by Julius Brussee (Apache 2.0).
+- Prose for other readers is routed through [humanizer](https://github.com/blader/humanizer) by Siqi Chen (MIT), installed separately.
 - Coding rules adapted from [ponytail](https://github.com/DietrichGebert/ponytail) by Dietrich Gebert (MIT) and [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) by multica-ai (the skill file is marked MIT).
 
 ## License
