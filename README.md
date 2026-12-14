@@ -2,7 +2,7 @@
 
 A Claude Code skill for doing any task, from a one-line fix to a multi-hour build. The main session (Opus) plans first and decides whether the work needs agents at all. When it does, cheap Haiku workers do the tasks, Sonnet foremen check and stitch each group of related tasks, and Opus reviews everything before it is committed. State lives in small files so long work survives a fresh context.
 
-It combines two earlier projects: [crew](https://github.com/7mz410/crew) (how a manager briefs and reviews Haiku workers, lazy code, terse replies, UI rules) and the harness design lessons from [epoptes](https://github.com/ramigb/epoptes) by Rami GB (checkable done definitions, capped state files, fresh-context cycles). The coding rules also draw on [ponytail](https://github.com/DietrichGebert/ponytail) by Dietrich Gebert and the [Karpathy guidelines](https://github.com/multica-ai/andrej-karpathy-skills).
+By [Hamza Abu Ayyash](https://github.com/7mz410). The plan-first step, the three-tier team (Opus lead, Sonnet foremen over groups of Haiku workers), the on-demand file split and the review rules are original to conductor, and it grew out of Hamza's earlier skill [crew](https://github.com/7mz410/crew). A few ideas come from other projects, listed under Credits.
 
 ## How the team works
 
@@ -79,6 +79,8 @@ Run the main session on Opus and start with `/conductor`.
 Your project's own `CLAUDE.md`, `PROJECT.md` or `README.md` wins where it conflicts with the skill.
 
 ## Credits
+
+Created and maintained by [Hamza Abu Ayyash](https://github.com/7mz410). Ideas adapted from:
 
 - Harness design ideas from [epoptes](https://github.com/ramigb/epoptes) by Rami GB (MIT).
 - Loop guard, repo facts and cost rules adapted from [TokenEconomizer](https://github.com/microsoft/TokenEconomizer) by Microsoft Research and UC Berkeley (Apache 2.0).
