@@ -54,7 +54,7 @@ Medium and large work ends with a three-part report: **Done** (with the check's 
 - **Failure has a ceiling.** At most two fix rounds per task, then the lead does it or marks it blocked.
 - **Loop guard.** The same failure twice means switch approach; a third time means stop and report.
 - **Read vs inferred.** Every claim in a report is tagged as read from source (with `path:line`) or inferred; the lead spot-checks read claims and verifies inferred ones. Idea borrowed from [graphify](https://github.com/Graphify-Labs/graphify)'s EXTRACTED / INFERRED edges.
-- **Learn the repo once.** A capped `.conductor/map.md` (entry points, modules, who calls whom) replaces re-exploring each session; if graphify's graph exists, it's queried instead.
+- **One file to start from.** `.conductor/index.md` (60 lines max) says what the project is, where things live and where the work stands. Each session reads it instead of scanning the tree, and updates it before it ends. If graphify's graph exists, it's queried too.
 - **Deterministic before model.** Where things are defined and who calls them comes from `grep`, AST tools or graphify, not from agents reading files.
 - **Laziest code that works.** Reuse, stdlib, native platform and installed dependencies before new code; surgical changes; bug fixes start with a repro.
 - **Terse replies in your language**, full prose for warnings, irreversible actions and anything written for another reader.
@@ -68,6 +68,16 @@ Medium and large work ends with a three-part report: **Done** (with the check's 
 git clone https://github.com/7mz410/conductor.git
 cp -r conductor/conductor ~/.claude/skills/
 ```
+
+Optional session log: `hooks/conductor-session-log.sh` appends one line per session (date, branch, commit, changed files, commit subjects) to `.conductor/progress.md`. It only runs in git repos that have a `.conductor/` folder. Copy it to `~/.claude/hooks/`, make it executable, and add it to `~/.claude/settings.json`:
+
+```json
+"hooks": {
+  "SessionEnd": [{ "hooks": [{ "type": "command", "command": "~/.claude/hooks/conductor-session-log.sh", "timeout": 10 }] }]
+}
+```
+
+The hook only lists files. Claude writes the summary in `index.md`.
 
 Run the main session on Opus and start with `/conductor`.
 

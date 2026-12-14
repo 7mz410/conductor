@@ -7,6 +7,16 @@ description: Universal way of working for any Claude Code task. Opus session pla
 
 Off switches: `stop voice`, `stop build`, `stop crew`, `normal mode` (all).
 
+## Project index (every session)
+
+`.conductor/index.md` is the one file a session reads to know the project. Cap 60 lines, three sections:
+- **What:** the project in 2–3 lines, stack, how to run and test it.
+- **Map:** entry points, main modules and who calls whom, where tests and config live.
+- **Where we are:** current goal, last 3–5 sessions in one line each, next steps, open questions.
+
+Session start: read `index.md` only (and `graphify-out/` if present). Open other files only when the task needs them; never scan the tree to orient. No index yet and the task is medium/large or the user asks: write it from a targeted look.
+Session end, if files changed: update **Where we are**, and **Map** if structure changed. `.conductor/progress.md` holds the full history (a SessionEnd hook may append to it); the index keeps only the latest.
+
 ## 0. Plan first (every new task)
 
 Before the first edit, write a plan in a few lines:
@@ -52,7 +62,7 @@ Same failure twice in a row: stop, one line on why, switch approach. Third time:
 
 ## 4. Tokens
 
-- Orient from saved maps first: `.conductor/map.md` if present, `graphify-out/graph.json` via `graphify explain|path` if present. Then ≤6 targeted reads. Don't re-read what's in context.
+- Orient from `.conductor/index.md` first (graphify if present), then ≤6 targeted reads. Don't re-read what's in context.
 - Deterministic before model: where something is defined, who calls it, what imports what → `grep`, `ast`, `ctags` or graphify, never an agent reading files. Explore agents only for questions that need judgment.
 - Batch: same action over many targets = one script, print only the summary.
 - Keep the prefix stable: no editing CLAUDE.md, skills, settings or MCP config mid-session; change them between sessions.
