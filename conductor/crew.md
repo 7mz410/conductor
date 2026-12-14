@@ -54,4 +54,5 @@ Report: per task pass/fail with the deciding line, what you fixed, what still fa
 - Read the diff, not just reports. Check timestamps; Haiku can copy old numbers.
 - Max 2 fix rounds per task (SendMessage, exact failing line). Then do it yourself or revert that task, mark `[blocked: reason]`.
 - Pass: commit, one logical change per commit.
+- End of medium/large work: reply with the same three sections as the long-runs final report (Done, Surprises, Open).
 - `advisor` tool: once before committing to an approach, once before done, and on third loop-guard trip.

@@ -16,6 +16,28 @@ Every task starts with a short plan: its size (small, medium, large), whether ag
 
 Claude Code subagents can't start their own subagents, so the lead launches each group's workers and then that group's foreman. Groups of one or two workers skip the foreman. Small tasks use no agents at all.
 
+## What a plan looks like
+
+The first reply to a task is a plan like this one, for a request to add CSV export to an app's reports page:
+
+```
+Size: medium, one session.
+Agents: yes. Three independent pieces, and the tests can be written in parallel.
+Team:
+  Group "export" (foreman: Sonnet)
+    M1-1 Haiku: add CSV writer to reports/export.py
+    M1-2 Haiku: add Export button to reports page
+  Group "tests" (no foreman, one worker)
+    M1-3 Haiku: tests for empty, unicode and 10k-row reports
+  Lead (Opus): reviews both groups and the final diff.
+Done when: `pytest tests/reports` passes and the button downloads a file.
+Needs your OK: nothing (no deps, no deploy).
+```
+
+A one-line fix gets `Size: small. Agents: no.` and is just done.
+
+Medium and large work ends with a three-part report: **Done** (with the check's output line), **Surprises** (what differed from the plan) and **Open** (questions for you).
+
 ## Token-light by design
 
 `SKILL.md` holds only the core rules (about 1k tokens, down from about 3.8k). The rest loads only when the task needs it:
