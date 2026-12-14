@@ -50,7 +50,9 @@ Report: per task pass/fail with the deciding line, what you fixed, what still fa
 ## Verification (lead)
 
 - Deterministic checks beat opinions; if judging the same thing twice, have a worker add a test.
+- Absence claims ("no match", "no issues", "unchanged", "not used") get one targeted check (grep, file read, diff) before you accept them.
 - [read] claims: spot-check. [inferred] claims: verify each before acting on it; untagged claims count as inferred.
+- Review checklist (foreman and lead): bug (edge cases: empty, zero, last item), risk (security, data loss), scale (races, N+1, unbounded growth), missing test on risky logic, speed (big slowdowns only), lean (code that shouldn't exist). Each finding needs a concrete case: this input or situation leads to this wrong result. Re-read the lines to confirm before reporting. Smallest fix, prefer deleting.
 - Read the diff, not just reports. Check timestamps; Haiku can copy old numbers.
 - Max 2 fix rounds per task (SendMessage, exact failing line). Then do it yourself or revert that task, mark `[blocked: reason]`.
 - Pass: commit, one logical change per commit.

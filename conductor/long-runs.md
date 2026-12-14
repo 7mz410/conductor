@@ -24,4 +24,4 @@ Cycle:
 - Finish: all tasks closed, done checks pass once more, then a final report in `handoff.md` with exactly three sections, each a short list:
   - **Done:** what changed, with the done-check output line.
   - **Surprises:** what turned out different from the plan or the map (and update `map.md` if structure changed).
-  - **Open:** questions and follow-ups for the user, most important first.
+  - **Open:** questions and follow-ups for the user, most important first, plus every `shortcut:` marker the work added (`git diff <start>.. | grep 'shortcut:'`).
