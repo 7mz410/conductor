@@ -54,7 +54,7 @@ Medium and large work ends with a three-part report: **Done** (with the check's 
 - **Failure has a ceiling.** At most two fix rounds per task, then the lead does it or marks it blocked.
 - **Loop guard.** The same failure twice means switch approach; a third time means stop and report.
 - **Read vs inferred.** Every claim in a report is tagged as read from source (with `path:line`) or inferred; the lead spot-checks read claims and verifies inferred ones. Idea borrowed from [graphify](https://github.com/Graphify-Labs/graphify)'s EXTRACTED / INFERRED edges.
-- **One file to start from.** `.conductor/index.md` (60 lines max) says what the project is, where things live and where the work stands. Each session reads it instead of scanning the tree, and updates it before it ends. If graphify's graph exists, it's queried too.
+- **One file to start from.** `.conductor/index.md` (60 lines max) says what the project is, where things live and where the work stands. Each session reads it instead of scanning the tree, and it is updated at the end of every task that changed files. If graphify's graph exists, it's queried too.
 - **Deterministic before model.** Where things are defined and who calls them comes from `grep`, AST tools or graphify, not from agents reading files.
 - **Laziest code that works.** Reuse, stdlib, native platform and installed dependencies before new code; surgical changes; bug fixes start with a repro.
 - **Terse replies in your language**, full prose for warnings, irreversible actions and anything written for another reader.

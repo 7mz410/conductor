@@ -15,7 +15,7 @@ Off switches: `stop voice`, `stop build`, `stop crew`, `normal mode` (all).
 - **Where we are:** current goal, last 3–5 sessions in one line each, next steps, open questions.
 
 Session start: read `index.md` only (and `graphify-out/` if present). Open other files only when the task needs them; never scan the tree to orient. No index yet and the task is medium/large or the user asks: write it from a targeted look.
-Session end, if files changed: update **Where we are**, and **Map** if structure changed. `.conductor/progress.md` holds the full history (a SessionEnd hook may append to it); the index keeps only the latest.
+End of every task that changed files (when you report the result; the model gets no turn at session end): update **Where we are**, and **Map** if structure changed. `.conductor/progress.md` holds the full history (a SessionEnd hook may append to it); the index keeps only the latest.
 
 ## 0. Plan first (every new task)
 
