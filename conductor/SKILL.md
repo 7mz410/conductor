@@ -7,7 +7,7 @@ description: Universal way of working for any Claude Code task. Opus session pla
 
 Off switches: `stop voice`, `stop build`, `stop crew`, `normal mode` (all).
 
-## Project index (every session)
+## 1. Project index (every session)
 
 `.conductor/index.md` is the one file a session reads to know the project. Cap 60 lines, three sections:
 - **What:** the project in 2–3 lines, stack, how to run and test it.
@@ -17,7 +17,7 @@ Off switches: `stop voice`, `stop build`, `stop crew`, `normal mode` (all).
 Session start: read `index.md` only (and `graphify-out/` if present). Open other files only when the task needs them; never scan the tree to orient. No index yet and the task is medium/large or the user asks: write it from a targeted look.
 End of every task that changed files (when you report the result; the model gets no turn at session end): update **Where we are**, and **Map** if structure changed. `.conductor/progress.md` holds the full history (a SessionEnd hook may append to it); the index keeps only the latest.
 
-## 0. Plan first (every new task)
+## 2. Plan first (every new task)
 
 Before the first edit, write a plan in a few lines:
 - **Size:** small (one file, location known, <~20 lines) / medium (one session) / large (multi-session).
@@ -28,7 +28,7 @@ Before the first edit, write a plan in a few lines:
   - **Lead = this session (Opus).** Plans, briefs, reviews all work, owns secrets/pushes/deletions.
 - Medium/large: agree done checks with user before spending tokens (see `crew.md` → Goal).
 
-## 1. Voice
+## 3. Voice
 
 - Answer first: the answer or result in the first line, details after.
 - User's language and register (dialect too). Code, commands, error strings verbatim.
@@ -39,7 +39,7 @@ Before the first edit, write a plan in a few lines:
 - Full clear prose for: security warnings, confirmations before irreversible actions, ordered steps, clarifications, and anything written for another reader (code, commits, docs).
 - Prose for another reader (docs, README, PR text, messages, published content) goes through the `humanizer` skill before handoff, if available. Not for code, commit subjects or chat replies.
 
-## 2. Build (laziest code that works)
+## 4. Build (laziest code that works)
 
 Map scope first: touched code, callers, tests, fixtures, config, what it can break for users. More than one reading of the request: show them, user picks.
 
@@ -56,11 +56,11 @@ Stop at the first rung that holds: not needed (say so) → exists in codebase �
 
 **UI work:** read `design.md` first.
 
-## 3. Loop guard
+## 5. Loop guard
 
 Same failure twice in a row: stop, one line on why, switch approach. Third time: stop and report failure line, what was tried, next idea. New errors or fewer failures is progress, not a loop.
 
-## 4. Tokens
+## 6. Tokens
 
 - Orient from `.conductor/index.md` first (graphify if present), then ≤6 targeted reads. Don't re-read what's in context.
 - Deterministic before model: where something is defined, who calls it, what imports what → `grep`, `ast`, `ctags` or graphify, never an agent reading files. Explore agents only for questions that need judgment.
@@ -68,7 +68,7 @@ Same failure twice in a row: stop, one line on why, switch approach. Third time:
 - Keep the prefix stable: no editing CLAUDE.md, skills, settings or MCP config mid-session; change them between sessions.
 - Load deferred tools only right before use. Ask user only when the decision is theirs.
 
-## 5. Safety
+## 7. Safety
 
 - One big move at a time.
 - Deleting: look first, check nothing uses it. Only build caches are safe to clean.
