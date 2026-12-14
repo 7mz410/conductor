@@ -34,7 +34,7 @@ Files: <exact paths/line ranges>. Touch nothing else.
 Do: <numbered steps>.
 Don't: no new deps, no refactors outside task, no commits. Never retry the same failure more than twice; report it.
 Done when: <command that must pass>.
-Report: changed files, check output line + timestamp, anything unsure. Under 150 words.
+Report: changed files, check output line + timestamp, anything unsure. Tag each claim [read path:line] or [inferred]. Under 150 words.
 ```
 
 ## Foreman brief
@@ -44,12 +44,13 @@ Goal: verify and finish group <name>: tasks <IDs>.
 Inputs: workers' reports below; changed paths <list>.
 Do: read `git diff` for those paths, compare each against its brief, run <group done check>, fix small gaps yourself (max 2 rounds).
 Don't: touch files outside the group, commit, push.
-Report: per task pass/fail with the deciding line, what you fixed, what still fails. Under 200 words.
+Report: per task pass/fail with the deciding line, what you fixed, what still fails. Tag each claim [read path:line] or [inferred]; re-check workers' [inferred] claims you rely on. Under 200 words.
 ```
 
 ## Verification (lead)
 
 - Deterministic checks beat opinions; if judging the same thing twice, have a worker add a test.
+- [read] claims: spot-check. [inferred] claims: verify each before acting on it; untagged claims count as inferred.
 - Read the diff, not just reports. Check timestamps; Haiku can copy old numbers.
 - Max 2 fix rounds per task (SendMessage, exact failing line). Then do it yourself or revert that task, mark `[blocked: reason]`.
 - Pass: commit, one logical change per commit.

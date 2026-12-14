@@ -31,6 +31,9 @@ Claude Code subagents can't start their own subagents, so the lead launches each
 - **Briefs Haiku can't misread**, with scope fences, a "done when" check and a capped report.
 - **Failure has a ceiling.** At most two fix rounds per task, then the lead does it or marks it blocked.
 - **Loop guard.** The same failure twice means switch approach; a third time means stop and report.
+- **Read vs inferred.** Every claim in a report is tagged as read from source (with `path:line`) or inferred; the lead spot-checks read claims and verifies inferred ones. Idea borrowed from [graphify](https://github.com/Graphify-Labs/graphify)'s EXTRACTED / INFERRED edges.
+- **Learn the repo once.** A capped `.conductor/map.md` (entry points, modules, who calls whom) replaces re-exploring each session; if graphify's graph exists, it's queried instead.
+- **Deterministic before model.** Where things are defined and who calls them comes from `grep`, AST tools or graphify, not from agents reading files.
 - **Laziest code that works.** Reuse, stdlib, native platform and installed dependencies before new code; surgical changes; bug fixes start with a repro.
 - **Terse replies in your language**, full prose for warnings, irreversible actions and anything written for another reader.
 - **Cost counted as billed.** Stable prompt prefix, batched steps, tools loaded only when used.

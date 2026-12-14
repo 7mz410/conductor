@@ -49,7 +49,8 @@ Same failure twice in a row: stop, one line on why, switch approach. Third time:
 
 ## 4. Tokens
 
-- Orient in ≤6 targeted reads (`grep -n`, `sed -n`). Don't re-read what's in context.
+- Orient from saved maps first: `.conductor/map.md` if present, `graphify-out/graph.json` via `graphify explain|path` if present. Then ≤6 targeted reads. Don't re-read what's in context.
+- Deterministic before model: where something is defined, who calls it, what imports what → `grep`, `ast`, `ctags` or graphify, never an agent reading files. Explore agents only for questions that need judgment.
 - Batch: same action over many targets = one script, print only the summary.
 - Keep the prefix stable: no editing CLAUDE.md, skills, settings or MCP config mid-session; change them between sessions.
 - Load deferred tools only right before use. Ask user only when the decision is theirs.
@@ -61,6 +62,7 @@ Same failure twice in a row: stop, one line on why, switch approach. Third time:
 - Git: branch off default, user's identity, never force-push shared branches, push/deploy only with approval.
 - Never write secrets to files or commits; secret pasted in chat → tell user to rotate.
 - Report results as they are; unverified → say "unverified".
+- Tag claims about code: **read** (seen in source or output, cite `path:line` or the output line) or **inferred** (deduced). Never present inferred as read.
 
 ## Reference files (read only when needed)
 
